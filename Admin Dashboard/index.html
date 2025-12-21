@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontrol Paneli</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <script>(function () { try { if (localStorage.getItem('sidebarCollapsed') === 'true') { document.documentElement.classList.add('pre-collapsed'); } } catch (e) { } })();</script>
+    <style>
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <div>
+        <div class="grid-container">
+
+            <!-- Header -->
+            <header class="header">
+                <div class="menu-icons" onclick="openSidebar()">
+                    <span class="material-icons-outlined">menu</span>
+                </div>
+                <div class="header-left">
+                    <span class="material-icons-outlined" style="display:none">search</span>
+                </div>
+                <div class="header-right">
+                    <span class="material-icons-outlined" style="display:none">notifications</span>
+                    <span class="material-icons-outlined">email</span>
+                    <span class="material-icons-outlined" style="display:none">account_circle</span>
+                </div>
+            </header>
+
+
+            <!-- Sidebar -->
+            <div data-include="partials/sidebar.html"></div>
+
+            <!-- Main -->
+            <main class="main-container">
+                <div id="panel">
+                    <div class="main-title">
+                        <h2 data-i18n="Dashboard.Title">SmartTech</h2>
+                    </div>
+
+
+
+
+                    <!-- Cards Row -->
+                    <div class="main-cards">
+                        <div class="card blue">
+                            <div class="card-inner">
+                                <h3 data-i18n="Dashboard.Cards.Products">ÜRÜNLER</h3>
+                                <span class="material-icons-outlined">inventory_2</span>
+                            </div>
+                            <h1>...</h1>
+                        </div>
+                        <div class="card orange">
+                            <div class="card-inner">
+                                <h3 data-i18n="Dashboard.Cards.Categories">KATEGORİLER</h3>
+                                <span class="material-icons-outlined">category</span>
+                            </div>
+                            <h1>...</h1>
+                        </div>
+                        <div class="card green">
+                            <div class="card-inner">
+                                <h3 data-i18n="Dashboard.Cards.Customers">MÜŞTERİLER</h3>
+                                <span class="material-icons-outlined">groups</span>
+                            </div>
+                            <h1>...</h1>
+                        </div>
+                        <div class="card red">
+                            <div class="card-inner">
+                                <h3 data-i18n="Dashboard.Cards.Alerts">UYARILAR</h3>
+                                <span class="material-icons-outlined">notifications</span>
+                            </div>
+                            <h1>...</h1>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="charts">
+                        <div class="charts-card">
+                            <h2 class="chart-title" data-i18n="Dashboard.Charts.MonthlySales">Aylık Satış Grafiği</h2>
+                            <div id="monthly-sales-chart"></div>
+                        </div>
+                        <div class="charts-card">
+                            <h2 class="chart-title" data-i18n="Dashboard.Charts.TopProducts">En Çok Satan 5 Ürün</h2>
+                            <div id="top-products-chart"></div>
+                        </div>
+                    </div>
+
+                    <!-- Second Row Charts -->
+                    <div class="charts">
+                        <div class="charts-card">
+                            <h2 class="chart-title" data-i18n="Dashboard.Charts.LowStock">Düşük Stok</h2>
+                            <div id="low-stock-chart"></div>
+                        </div>
+                        <div class="charts-card">
+                            <h2 class="chart-title" data-i18n="Dashboard.Charts.YearlyComparison">Yıllık Karşılaştırma
+                            </h2>
+                            <div id="yearly-comparison-chart"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+
+        <!-- Scripts -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+        <!-- Utils -->
+        <script src="js/utils/api.js"></script>
+        <script src="js/utils/dom.js"></script>
+        <!-- Sidebar -->
+        <script src="js/sidebar.js"></script>
+        <!-- i18n -->
+        <script src="js/utils/i18n.js"></script>
+        <!-- Dashboard Stats -->
+        <script src="js/products/stats.js"></script>
+        <!-- Charts -->
+        <script src="js/charts/monthlySales.js"></script>
+        <script src="js/charts/topProducts.js"></script>
+        <script src="js/charts/lowStock.js"></script>
+        <script src="js/charts/yearlyComparison.js"></script>
+        <!-- Main Initialization -->
+        <script src="js/scripts-main.js"></script>
+</body>
+
+</html>

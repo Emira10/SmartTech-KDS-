@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raporlar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>(function () { try { if (localStorage.getItem('sidebarCollapsed') === 'true') { document.documentElement.classList.add('pre-collapsed'); } } catch (e) { } })();</script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <div class="grid-container">
+        <header class="header">
+            <div class="menu-icons" onclick="openSidebar()"><span class="material-icons-outlined">menu</span></div>
+            <div class="header-left"><span class="material-icons-outlined" style="display:none">search</span></div>
+            <div class="header-right">
+                <span class="material-icons-outlined" style="display:none">notifications</span>
+                <span class="material-icons-outlined">email</span>
+                <span class="material-icons-outlined" style="display:none">account_circle</span>
+            </div>
+        </header>
+        <div data-include="partials/sidebar.html"></div>
+        <main class="main-container">
+            <h2 data-i18n="Reports.Title">📊 Raporlar ve Analizler</h2>
+
+            <!-- Scenario Analysis -->
+            <div style="margin-bottom: 30px;">
+                <div id="scenarioAnalysis"></div>
+            </div>
+
+            <!-- Monthly Sales Report -->
+            <div style="margin-bottom: 30px;">
+                <div style="background: #1d2634; padding: 25px; border-radius: 8px;">
+                    <div id="monthlySalesReportChart"></div>
+                    <div id="salesInsights" data-i18n="Reports.MonthlySales.InsightsTitle"></div>
+                </div>
+            </div>
+
+            <!-- Profit Report -->
+            <div style="margin-bottom: 30px;">
+                <div style="background: #1d2634; padding: 25px; border-radius: 8px;">
+                    <div id="profitReportChart"></div>
+                    <div id="profitInsights" data-i18n="Reports.Profit.InsightsTitle"></div>
+                </div>
+            </div>
+
+            <!-- Inventory Report -->
+            <div style="margin-bottom: 30px;">
+                <div style="background: #1d2634; padding: 25px; border-radius: 8px;">
+                    <div id="inventoryReportChart"></div>
+                    <div id="inventoryInsights" data-i18n="Reports.Inventory.InsightsTitle"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+    <!-- Utils -->
+    <script src="js/utils/api.js"></script>
+    <script src="js/utils/dom.js"></script>
+    <!-- Sidebar -->
+    <script src="js/sidebar.js"></script>
+    <!-- i18n -->
+    <script src="js/utils/i18n.js"></script>
+    <!-- Report Modules -->
+    <script src="js/reports/scenarioAnalysis.js"></script>
+    <script src="js/reports/monthlySalesReport.js"></script>
+    <script src="js/reports/profitReport.js"></script>
+    <script src="js/reports/inventoryReport.js"></script>
+    <!-- Main Initialization -->
+    <script src="js/scripts-main.js"></script>
+</body>
+
+</html>

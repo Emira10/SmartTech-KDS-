@@ -1,0 +1,85 @@
+// DBML schema for Admin Dashboard
+// Compatible with https://dbdiagram.io
+
+Table categories {
+  id integer [primary key, increment]
+  name varchar [not null]
+  description text [not null]
+  created_at timestamp
+}
+
+Table company {
+  id integer [primary key, increment]
+  name varchar [not null]
+  address varchar
+  tax_number varchar
+  phone varchar
+  website varchar
+  updated_at timestamp
+}
+
+Table customers {
+  id integer [primary key, increment]
+  full_name varchar [not null]
+  email varchar
+  phone varchar
+  address text
+  created_at timestamp
+}
+
+Table products {
+  id integer [primary key, increment]
+  name varchar [not null]
+  category_id integer [not null]
+  price decimal [not null]
+  cost decimal [default: 0]
+  stock integer [default: 0]
+  is_active boolean [default: true]
+  description text
+  created_at timestamp
+}
+
+Table sales {
+  id integer [primary key, increment]
+  product_id integer [not null]
+  customer_id integer [not null]
+  quantity integer [not null]
+  total_price decimal [not null]
+  sale_date timestamp
+}
+
+Table settings {
+  key varchar [primary key]
+  value varchar
+}
+
+/* =========================
+   Relationships
+   ========================= */
+
+// Core business relationships (existing)
+Ref: products.category_id > categories.id [delete: cascade]
+Ref: sales.product_id > products.id [delete: restrict]
+Ref: sales.customer_id > customers.id [delete: restrict]
+
+// Note: Company and Settings tables are intentionally standalone
+// - Company: Stores single company info (no multi-tenancy)
+// - Settings: Global app configuration (key-value store)
+// 
+// To make them connected, you can add these columns to your database:
+// 
+// 1. Add company_id to products table:
+//    ALTER TABLE products ADD COLUMN company_id INTEGER REFERENCES company(id);
+//    Ref: products.company_id > company.id
+//
+// 2. Add company_id to sales table:
+//    ALTER TABLE sales ADD COLUMN company_id INTEGER REFERENCES company(id);
+//    Ref: sales.company_id > company.id
+//
+// 3. Add company_id to customers table:
+//    ALTER TABLE customers ADD COLUMN company_id INTEGER REFERENCES company(id);
+//    Ref: customers.company_id > company.id
+//
+// 4. Add company_id to categories table:
+//    ALTER TABLE categories ADD COLUMN company_id INTEGER REFERENCES company(id);
+//    Ref: categories.company_id > company.id

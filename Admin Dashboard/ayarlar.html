@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>(function () { try { if (localStorage.getItem('sidebarCollapsed') === 'true') { document.documentElement.classList.add('pre-collapsed'); } } catch (e) { } })();</script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <div class="grid-container">
+        <header class="header">
+            <div class="menu-icons" onclick="openSidebar()"><span class="material-icons-outlined">menu</span></div>
+            <div class="header-left"><span class="material-icons-outlined">search</span></div>
+            <div class="header-right">
+                <span class="material-icons-outlined">notifications</span>
+                <span class="material-icons-outlined">email</span>
+                <span class="material-icons-outlined">account_circle</span>
+            </div>
+        </header>
+        <div data-include="partials/sidebar.html"></div>
+        <main class="main-container">
+            <h2 data-i18n="Settings">Ayarlar</h2>
+            <div class="settings-grid">
+                <!-- Language Settings -->
+                <section class="settings-card" id="language-settings">
+                    <h3 data-i18n="Language">Dil</h3>
+                    <div class="field-group">
+                        <label for="languageSelect" data-i18n="LanguageSelection">Dil Seçimi</label>
+                        <div class="select-wrapper">
+                            <select id="languageSelect" class="input control">
+                                <option value="tr" data-i18n="tr">Türkçe</option>
+                                <option value="en" data-i18n="en">English</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="actions"><button id="saveLanguageBtn" class="btn primary"
+                            data-i18n="Save">Kaydet</button></div>
+                    <div class="status" id="languageStatus"></div>
+                </section>
+
+                <!-- Company Settings -->
+                <section class="settings-card" id="company-settings">
+                    <h3 data-i18n="CompanySettings">Şirket Ayarları</h3>
+                    <form id="companyForm" autocomplete="off">
+                        <div class="form-grid">
+                            <div class="field-group span-2">
+                                <label for="companyName" data-i18n="CompanyName">Şirket Adı</label>
+                                <input type="text" id="companyName" class="input" placeholder="Örn: ABC Teknoloji"
+                                    data-i18n-placeholder="CompanyName" />
+                            </div>
+                            <div class="field-group span-2">
+                                <label for="companyAddress" data-i18n="CompanyAddress">Adres</label>
+                                <input type="text" id="companyAddress" class="input" placeholder="İl / İlçe / Cadde"
+                                    data-i18n-placeholder="CompanyAddress" />
+                            </div>
+                            <div class="field-group">
+                                <label for="companyTax" data-i18n="TaxNumber">Vergi No</label>
+                                <input type="text" id="companyTax" class="input" placeholder="Vergi No"
+                                    data-i18n-placeholder="TaxNumber" />
+                            </div>
+                            <div class="field-group">
+                                <label for="companyPhone" data-i18n="Phone">Telefon</label>
+                                <input type="text" id="companyPhone" class="input" placeholder="+90 ..."
+                                    data-i18n-placeholder="Phone" />
+                            </div>
+                            <div class="field-group span-2">
+                                <label for="companyWebsite" data-i18n="Website">Web Sitesi</label>
+                                <input type="text" id="companyWebsite" class="input" placeholder="https://"
+                                    data-i18n-placeholder="Website" />
+                            </div>
+                        </div>
+                        <div class="actions"><button type="submit" class="btn primary" data-i18n="Save">Bilgileri
+                                Kaydet</button></div>
+                        <div class="status" id="companyStatus"></div>
+                    </form>
+                </section>
+
+                <!-- Data Backup -->
+                <section class="settings-card" id="backup-section">
+                    <h3 data-i18n="DataBackup">Veri Yedekleme</h3>
+                    <p class="desc" data-i18n="BackupDesc">Veritabanı verilerini JSON formatında indir.</p>
+                    <div class="actions"><button id="backupBtn" class="btn secondary" data-i18n="DownloadBackup">Yedeği
+                            İndir (JSON)</button></div>
+                    <div class="status" id="backupStatus"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+    <!-- Utils -->
+    <script src="js/utils/api.js"></script>
+    <script src="js/utils/dom.js"></script>
+    <!-- Sidebar -->
+    <script src="js/sidebar.js"></script>
+    <!-- i18n -->
+    <script src="js/utils/i18n.js"></script>
+    <!-- Settings Logic -->
+    <script src="js/settings/settings.js"></script>
+    <!-- Main Initialization -->
+    <script src="js/scripts-main.js"></script>
+</body>
+
+</html>

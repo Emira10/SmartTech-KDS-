@@ -1,0 +1,393 @@
+================================================================================
+                    DATABASE STRUCTURE EXPORT                                  
+================================================================================
+Database: /mnt/d/Programing/amira/Admin Dashboard/server/data/app.db
+Export Date: 2025-12-16T01:31:14.733Z
+================================================================================
+
+
+================================================================================
+TABLE: categories
+================================================================================
+
+COLUMNS:
+--------------------------------------------------------------------------------
+CID  NAME                     TYPE           NOT NULL  DEFAULT        PK        
+--------------------------------------------------------------------------------
+0    id                       INTEGER        NO        NULL           YES       
+1    name                     TEXT           YES       NULL           NO        
+2    description              TEXT           YES       NULL           NO        
+3    created_at               DATETIME       NO        CURRENT_TIMESTAMPNO        
+4    company_id               INTEGER        NO        NULL           NO        
+
+FOREIGN KEYS:
+--------------------------------------------------------------------------------
+  company_id -> company(id)
+
+ROW COUNT: 14
+
+SAMPLE DATA (First 5 rows):
+--------------------------------------------------------------------------------
+Row 1:
+  id: 1
+  name: Elektronik
+  description: Bilgisayar ve telefon ürünleri
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 2:
+  id: 2
+  name: Bilgisayar Aksesuarları
+  description: Klavye, mouse, USB, hard disk
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 3:
+  id: 3
+  name: Akıllı Cihazlar
+  description: Telefon, tablet, akıllı saat
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 4:
+  id: 4
+  name: Görüntüleme Sistemleri
+  description: Monitör, kamera, ekranlar
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 5:
+  id: 5
+  name: Ses Sistemleri
+  description: Hoparlör, kulaklık, mikrofon ürünleri
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+
+================================================================================
+TABLE: company
+================================================================================
+
+COLUMNS:
+--------------------------------------------------------------------------------
+CID  NAME                     TYPE           NOT NULL  DEFAULT        PK        
+--------------------------------------------------------------------------------
+0    id                       INTEGER        NO        NULL           YES       
+1    name                     TEXT           NO        NULL           NO        
+2    address                  TEXT           NO        NULL           NO        
+3    tax_number               TEXT           NO        NULL           NO        
+4    phone                    TEXT           NO        NULL           NO        
+5    website                  TEXT           NO        NULL           NO        
+6    updated_at               DATETIME       NO        CURRENT_TIMESTAMPNO        
+
+ROW COUNT: 1
+
+SAMPLE DATA (First 5 rows):
+--------------------------------------------------------------------------------
+Row 1:
+  id: 1
+  name: ABC Teknoloji
+  address: Istanbul
+  tax_number: V123456789
+  phone: +90 555 000 0000
+  website: https://abc.com
+  updated_at: 2025-11-30 21:59:27
+
+
+================================================================================
+TABLE: customers
+================================================================================
+
+COLUMNS:
+--------------------------------------------------------------------------------
+CID  NAME                     TYPE           NOT NULL  DEFAULT        PK        
+--------------------------------------------------------------------------------
+0    id                       INTEGER        NO        NULL           YES       
+1    full_name                TEXT           YES       NULL           NO        
+2    email                    TEXT           NO        NULL           NO        
+3    phone                    TEXT           NO        NULL           NO        
+4    address                  TEXT           NO        NULL           NO        
+5    created_at               DATETIME       NO        CURRENT_TIMESTAMPNO        
+6    company_id               INTEGER        NO        NULL           NO        
+
+FOREIGN KEYS:
+--------------------------------------------------------------------------------
+  company_id -> company(id)
+
+ROW COUNT: 140
+
+SAMPLE DATA (First 5 rows):
+--------------------------------------------------------------------------------
+Row 1:
+  id: 1
+  full_name: Ahmet Yılmaz
+  email: ahmet.yilmaz@example.com
+  phone: +90 532 123 4567
+  address: Atatürk Cad. No:15, İstanbul
+  created_at: 2024-01-15T10:23:45.000Z
+  company_id: 1
+
+Row 2:
+  id: 2
+  full_name: Ayşe Kaya
+  email: ayse.kaya@example.com
+  phone: +90 533 234 5678
+  address: İnönü Sok. No:8, Ankara
+  created_at: 2024-02-20T14:12:33.000Z
+  company_id: 1
+
+Row 3:
+  id: 3
+  full_name: Mehmet Demir
+  email: mehmet.demir@example.com
+  phone: +90 534 345 6789
+  address: Cumhuriyet Bulvarı No:42, İzmir
+  created_at: 2024-03-08T09:45:12.000Z
+  company_id: 1
+
+Row 4:
+  id: 4
+  full_name: Fatma Şahin
+  email: fatma.sahin@example.com
+  phone: +90 535 456 7890
+  address: Gazi Cad. No:23, Bursa
+  created_at: 2024-04-17T16:30:22.000Z
+  company_id: 1
+
+Row 5:
+  id: 5
+  full_name: Ali Öztürk
+  email: ali.ozturk@example.com
+  phone: +90 536 567 8901
+  address: Kılıçarslan Mah. No:67, Antalya
+  created_at: 2024-05-22T11:18:45.000Z
+  company_id: 1
+
+
+================================================================================
+TABLE: products
+================================================================================
+
+COLUMNS:
+--------------------------------------------------------------------------------
+CID  NAME                     TYPE           NOT NULL  DEFAULT        PK        
+--------------------------------------------------------------------------------
+0    id                       INTEGER        NO        NULL           YES       
+1    name                     TEXT           YES       NULL           NO        
+2    category_id              INTEGER        NO        NULL           NO        
+3    price                    REAL           YES       NULL           NO        
+4    cost                     REAL           NO        0              NO        
+5    stock                    INTEGER        NO        0              NO        
+6    is_active                INTEGER        NO        1              NO        
+7    description              TEXT           NO        NULL           NO        
+8    created_at               DATETIME       NO        CURRENT_TIMESTAMPNO        
+9    company_id               INTEGER        NO        NULL           NO        
+
+FOREIGN KEYS:
+--------------------------------------------------------------------------------
+  category_id -> categories(id)
+  company_id -> company(id)
+
+ROW COUNT: 19
+
+SAMPLE DATA (First 5 rows):
+--------------------------------------------------------------------------------
+Row 1:
+  id: 1
+  name: Laptop Dell XPS 15
+  category_id: 1
+  price: 89000
+  cost: 65000
+  stock: 12
+  is_active: 1
+  description: Intel Core i7, 16GB RAM, 512GB SSD, 15.6
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 2:
+  id: 2
+  name: MacBook Pro M2
+  category_id: 1
+  price: 125000
+  cost: 95000
+  stock: 8
+  is_active: 1
+  description: Apple M2 chip, 16GB RAM, 512GB SSD, 14" Retina dis...
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 3:
+  id: 3
+  name: HP Pavilion Gaming
+  category_id: 1
+  price: 45000
+  cost: 32000
+  stock: 15
+  is_active: 1
+  description: Intel Core i5, 8GB RAM, 512GB SSD, GTX 1650
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 4:
+  id: 4
+  name: Logitech MX Master 3
+  category_id: 2
+  price: 1850
+  cost: 1200
+  stock: 45
+  is_active: 1
+  description: Wireless ergonomic mouse with precision scroll
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+Row 5:
+  id: 5
+  name: Corsair K95 RGB
+  category_id: 2
+  price: 3200
+  cost: 2100
+  stock: 22
+  is_active: 1
+  description: Mechanical gaming keyboard with RGB backlighting
+  created_at: 2025-11-24 17:02:18
+  company_id: 1
+
+
+================================================================================
+TABLE: sales
+================================================================================
+
+COLUMNS:
+--------------------------------------------------------------------------------
+CID  NAME                     TYPE           NOT NULL  DEFAULT        PK        
+--------------------------------------------------------------------------------
+0    id                       INTEGER        NO        NULL           YES       
+1    product_id               INTEGER        YES       NULL           NO        
+2    customer_id              INTEGER        NO        NULL           NO        
+3    quantity                 INTEGER        YES       NULL           NO        
+4    total_price              REAL           YES       NULL           NO        
+5    sale_date                DATETIME       NO        CURRENT_TIMESTAMPNO        
+6    company_id               INTEGER        NO        NULL           NO        
+
+FOREIGN KEYS:
+--------------------------------------------------------------------------------
+  customer_id -> customers(id)
+  product_id -> products(id)
+  company_id -> company(id)
+
+ROW COUNT: 2279
+
+SAMPLE DATA (First 5 rows):
+--------------------------------------------------------------------------------
+Row 1:
+  id: 1
+  product_id: 1
+  customer_id: 19
+  quantity: 3
+  total_price: 178000
+  sale_date: 2025-10-03T12:56:29.228Z
+  company_id: 1
+
+Row 2:
+  id: 2
+  product_id: 1
+  customer_id: 11
+  quantity: 2
+  total_price: 89000
+  sale_date: 2025-08-11T12:50:39.491Z
+  company_id: 1
+
+Row 3:
+  id: 3
+  product_id: 1
+  customer_id: 28
+  quantity: 3
+  total_price: 178000
+  sale_date: 2025-08-05T09:53:51.327Z
+  company_id: 1
+
+Row 4:
+  id: 4
+  product_id: 1
+  customer_id: 77
+  quantity: 3
+  total_price: 267000
+  sale_date: 2025-08-29T12:54:06.730Z
+  company_id: 1
+
+Row 5:
+  id: 5
+  product_id: 1
+  customer_id: 47
+  quantity: 1
+  total_price: 178000
+  sale_date: 2025-09-17T22:57:37.568Z
+  company_id: 1
+
+
+================================================================================
+TABLE: settings
+================================================================================
+
+COLUMNS:
+--------------------------------------------------------------------------------
+CID  NAME                     TYPE           NOT NULL  DEFAULT        PK        
+--------------------------------------------------------------------------------
+0    key                      TEXT           NO        NULL           YES       
+1    value                    TEXT           NO        NULL           NO        
+2    company_id               INTEGER        NO        NULL           NO        
+
+FOREIGN KEYS:
+--------------------------------------------------------------------------------
+  company_id -> company(id)
+
+INDEXES:
+--------------------------------------------------------------------------------
+  sqlite_autoindex_settings_1 (unique: YES)
+
+ROW COUNT: 1
+
+SAMPLE DATA (First 5 rows):
+--------------------------------------------------------------------------------
+Row 1:
+  key: language
+  value: en
+  company_id: 1
+
+
+================================================================================
+TABLE: sqlite_sequence
+================================================================================
+
+COLUMNS:
+--------------------------------------------------------------------------------
+CID  NAME                     TYPE           NOT NULL  DEFAULT        PK        
+--------------------------------------------------------------------------------
+0    name                                    NO        NULL           NO        
+1    seq                                     NO        NULL           NO        
+
+ROW COUNT: 4
+
+SAMPLE DATA (First 5 rows):
+--------------------------------------------------------------------------------
+Row 1:
+  name: products
+  seq: 19
+
+Row 2:
+  name: categories
+  seq: 14
+
+Row 3:
+  name: customers
+  seq: 140
+
+Row 4:
+  name: sales
+  seq: 2279
+
+
+================================================================================
+                         END OF EXPORT                                         
+================================================================================
+

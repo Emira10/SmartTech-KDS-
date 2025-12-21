@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script>(function () { try { if (localStorage.getItem('sidebarCollapsed') === 'true') { document.documentElement.classList.add('pre-collapsed'); } } catch (e) { } })();</script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <div class="grid-container">
+        <header class="header">
+            <div class="menu-icons" onclick="openSidebar()"><span class="material-icons-outlined">menu</span></div>
+            <div class="header-left"><span class="material-icons-outlined" style="display:none">search</span></div>
+            <div class="header-right">
+                <span class="material-icons-outlined" style="display:none">notifications</span>
+                <span class="material-icons-outlined">email</span>
+                <span class="material-icons-outlined" style="display:none">account_circle</span>
+            </div>
+        </header>
+        <div data-include="partials/sidebar.html"></div>
+        <main class="main-container">
+            <div id="urunler">
+                <h2 data-i18n="Products.Title">Ürünler</h2>
+
+                <!-- Add Product Form -->
+                <div style="background:#1d2634; padding:20px; margin-bottom:20px; border-radius:5px;">
+                    <h3 data-i18n="Products.Add.Title">Yeni Ürün Ekle</h3>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <input type="text" id="urunName" placeholder="Ürün Adı"
+                            data-i18n-placeholder="Products.Add.Name"
+                            style="padding:10px; background:#0f1620; color:white; border:1px solid #2962ff; border-radius:3px;">
+                        <select id="urunCategory"
+                            style="padding:10px; background:#0f1620; color:white; border:1px solid #2962ff; border-radius:3px;">
+                            <option value="" data-i18n="Products.Add.SelectCategory">Kategori Seçin</option>
+                        </select>
+                        <input type="number" id="urunPrice" placeholder="Fiyat (₺)"
+                            data-i18n-placeholder="Products.Add.Price" step="0.01"
+                            style="padding:10px; background:#0f1620; color:white; border:1px solid #2962ff; border-radius:3px;">
+                        <input type="number" id="urunCost" placeholder="Maliyet (₺)"
+                            data-i18n-placeholder="Products.Add.Cost" step="0.01"
+                            style="padding:10px; background:#0f1620; color:white; border:1px solid #2962ff; border-radius:3px;">
+                        <input type="number" id="urunStock" placeholder="Stok"
+                            data-i18n-placeholder="Products.Add.Stock"
+                            style="padding:10px; background:#0f1620; color:white; border:1px solid #2962ff; border-radius:3px;">
+                        <select id="urunStatus"
+                            style="padding:10px; background:#0f1620; color:white; border:1px solid #2962ff; border-radius:3px;">
+                            <option value="1" data-i18n="Products.Add.Active">Aktif</option>
+                            <option value="0" data-i18n="Products.Add.Inactive">Pasif</option>
+                        </select>
+                        <input type="text" id="urunDescription" placeholder="Açıklama"
+                            data-i18n-placeholder="Products.Add.Description"
+                            style="padding:10px; background:#0f1620; color:white; border:1px solid #2962ff; border-radius:3px; grid-column: 1 / -1;">
+                    </div>
+                    <button type="button" onclick="addUrun()"
+                        style="margin-top:15px; padding:10px 20px; background:#2962ff; color:white; border:none; border-radius:3px; cursor:pointer;"
+                        data-i18n="Products.Add.Submit">Ürün Ekle</button>
+                </div>
+
+                <!-- Product Statistics -->
+                <div id="urunStats" style="margin-bottom: 20px;"></div>
+
+                <!-- Charts Section -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div style="background: #1d2634; padding: 20px; border-radius: 5px;">
+                        <h3 style="color: white; margin-bottom: 15px;" data-i18n="Products.Charts.ProductSales">Ürün
+                            Satışları</h3>
+                        <div id="productSalesChart"></div>
+                    </div>
+                    <div style="background: #1d2634; padding: 20px; border-radius: 5px;">
+                        <h3 style="color: white; margin-bottom: 15px;" data-i18n="Products.Charts.CategoryShare">
+                            Kategori Satış Payı</h3>
+                        <div id="categorySalesChart"></div>
+                    </div>
+                </div>
+
+                <!-- Products Table -->
+                <table border="1" cellpadding="10" cellspacing="0"
+                    style="width:100%; background:#1d2634; color:white; border-collapse: collapse; text-align:center;">
+                    <thead style="background:#2962ff;">
+                        <tr>
+                            <th style="cursor:pointer;" onclick="sortProducts('id')" data-i18n="Products.Table.ID">ID
+                                <span id="sort-id"></span>
+                            </th>
+                            <th style="cursor:pointer;" onclick="sortProducts('name')" data-i18n="Products.Table.Name">
+                                Ürün Adı <span id="sort-name"></span></th>
+                            <th style="cursor:pointer;" onclick="sortProducts('category_id')"
+                                data-i18n="Products.Table.Category">Kategori <span id="sort-category_id"></span></th>
+                            <th style="cursor:pointer;" onclick="sortProducts('price')"
+                                data-i18n="Products.Table.Price">Fiyat <span id="sort-price"></span></th>
+                            <th style="cursor:pointer;" onclick="sortProducts('cost')" data-i18n="Products.Table.Cost">
+                                Maliyet <span id="sort-cost"></span></th>
+                            <th style="cursor:pointer;" onclick="sortProducts('stock')"
+                                data-i18n="Products.Table.Stock">Stok <span id="sort-stock"></span></th>
+                            <th style="cursor:pointer;" onclick="sortProducts('is_active')"
+                                data-i18n="Products.Table.Status">Durum <span id="sort-is_active"></span></th>
+                            <th data-i18n="Products.Table.Description">Açıklama</th>
+                            <th data-i18n="Products.Table.Actions">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="urunlerTableBody">
+                        <tr>
+                            <td colspan="9" data-i18n="Products.Table.Loading">Yükleniyor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Pagination Controls -->
+                <div id="paginationControls"
+                    style="margin-top:20px; display:flex; justify-content:center; align-items:center; gap:10px;">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
+        <div
+            style="background:#1d2634; padding:30px; border-radius:10px; border:2px solid #2962ff; max-width:400px; text-align:center;">
+            <h3 style="color:white; margin-bottom:20px;">Onay</h3>
+            <p id="confirmMessage" style="color:#9e9ea4; margin-bottom:30px;"></p>
+            <div style="display:flex; gap:15px; justify-content:center;">
+                <button id="confirmYes"
+                    style="padding:10px 30px; background:#f44336; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:600;">Evet</button>
+                <button id="confirmNo"
+                    style="padding:10px 30px; background:#9e9ea4; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:600;">Hayır</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+    <!-- Utils -->
+    <script src="js/utils/api.js"></script>
+    <script src="js/utils/dom.js"></script>
+    <script src="js/utils/confirmDialog.js"></script>
+    <!-- Sidebar -->
+    <script src="js/sidebar.js"></script>
+    <!-- i18n -->
+    <script src="js/utils/i18n.js"></script>
+    <!-- Product Modules -->
+    <script src="js/products/stats.js"></script>
+    <script src="js/products/crud.js"></script>
+    <script src="js/products/list.js"></script>
+    <!-- Product Charts -->
+    <script src="js/charts/productCharts.js"></script>
+    <!-- Main Initialization -->
+    <script src="js/scripts-main.js"></script>
+</body>
+
+</html>

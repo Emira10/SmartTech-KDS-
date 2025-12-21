@@ -1,0 +1,112 @@
+@startuml ER_Diagram
+!theme plain
+skinparam linetype ortho
+skinparam backgroundColor #f5f5f5
+skinparam classBackgroundColor #ffffff
+skinparam classBorderColor #333333
+skinparam arrowColor #333333
+
+entity "company" as company {
+    *id : INTEGER [PK]
+    --
+    name : TEXT
+    address : TEXT
+    tax_number : TEXT
+    phone : TEXT
+    website : TEXT
+    updated_at : DATETIME [DEFAULT CURRENT_TIMESTAMP]
+}
+
+entity "categories" as categories {
+    *id : INTEGER [PK]
+    --
+    name : TEXT [NOT NULL]
+    description : TEXT [NOT NULL]
+    created_at : DATETIME [DEFAULT CURRENT_TIMESTAMP]
+    company_id : INTEGER [FK]
+}
+
+entity "products" as products {
+    *id : INTEGER [PK]
+    --
+    name : TEXT [NOT NULL]
+    category_id : INTEGER [FK]
+    price : REAL [NOT NULL]
+    cost : REAL [DEFAULT 0]
+    stock : INTEGER [DEFAULT 0]
+    is_active : INTEGER [DEFAULT 1]
+    description : TEXT
+    created_at : DATETIME [DEFAULT CURRENT_TIMESTAMP]
+    company_id : INTEGER [FK]
+}
+
+entity "customers" as customers {
+    *id : INTEGER [PK]
+    --
+    full_name : TEXT [NOT NULL]
+    email : TEXT
+    phone : TEXT
+    address : TEXT
+    created_at : DATETIME [DEFAULT CURRENT_TIMESTAMP]
+    company_id : INTEGER [FK]
+}
+
+entity "sales" as sales {
+    *id : INTEGER [PK]
+    --
+    product_id : INTEGER [FK, NOT NULL]
+    customer_id : INTEGER [FK]
+    quantity : INTEGER [NOT NULL]
+    total_price : REAL [NOT NULL]
+    sale_date : DATETIME [DEFAULT CURRENT_TIMESTAMP]
+    company_id : INTEGER [FK]
+}
+
+entity "settings" as settings {
+    *key : TEXT [PK]
+    --
+    value : TEXT
+    company_id : INTEGER [FK]
+}
+
+' Relationships
+company ||--o{ categories : owns
+company ||--o{ products : owns
+company ||--o{ customers : owns
+company ||--o{ sales : owns
+company ||--o{ settings : owns
+categories ||--o{ products : has
+products ||--o{ sales : contains
+customers ||--o{ sales : makes
+
+note right of categories
+  Ürün kategorileri
+  (Elektronik, Bilgisayar, vb.)
+end note
+
+note right of products
+  Ürün envanteri
+  fiyatlandırma ve stok ile
+end note
+
+note right of customers
+  Müşteri bilgileri
+  ve iletişim detayları
+end note
+
+note right of sales
+  Satış işlemleri
+  ürün ve müşterileri bağlayan
+end note
+
+note right of settings
+  Uygulama ayarları
+  (anahtar-değer çiftleri)
+end note
+
+note right of company
+  Şirket bilgileri
+  (ad, adres, vergi bilgisi)
+end note
+
+@enduml
